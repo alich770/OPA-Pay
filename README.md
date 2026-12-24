@@ -1,5 +1,7 @@
 # OPA Pay
 
+**[Ali Mohamad Chaanani](https://github.com/alich770)** · Digital wallet simulation
+
 An ASP.NET Core MVC course project for managing wallets, saving beneficiaries and sending transfers in USD, EUR and LBP. Clients can print receipts and check notifications. Administrators approve agents who complete mobile pickups.
 
 This is a classroom simulation. Keep it on localhost and use invented details. Do not enter real financial or identity data.
@@ -57,10 +59,21 @@ In the SQL Server profile, new wallets start at zero. The optional Stripe Checko
 ## Local setup changes
 
 - Bundled Chart.js 4.5.1 and Font Awesome Free 6.5.1 for local dashboards. Demo forms use a decimal point regardless of the Windows region.
-
 - Added an isolated SQLite demo and a Windows launcher. Only first wallets in the demo receive starting credit. Additional wallets start at zero, with balances assigned by the server.
 - Restored the EF Core migration metadata for mobile numbers and transfer methods. Corrected beneficiary and wallet form handling, and updated agent profile edits to use the tracked record.
 - Kept one debit per transfer. Pickup commissions use separate transaction entries referencing the transfer in their description. A second entry previously violated the unique transfer link and prevented pickup.
 - Removed the fixed administrator password and machine-specific SQL Server name. Stripe stays off in demo mode.
 
 If startup fails, run `dotnet --list-sdks` in a fresh PowerShell window and confirm that a 9.x SDK is installed. If port 5286 is busy, append `-- --urls http://localhost:5287` to the demo command and open the corresponding URL.
+
+## My contribution
+
+For this Saint Joseph University (USJ) course project, I worked on authentication, wallet and beneficiary management, transfers, transaction history and the admin dashboard.
+
+## Copyright and reuse
+
+© 2026 Ali Mohamad Chaanani. All rights reserved for my original contributions.
+
+This project is shared for portfolio review and educational reference. No open-source license is granted for my work. Please ask for permission before copying, modifying, or redistributing it beyond what applicable law or [GitHub’s terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) allow. Do not submit this work as your own.
+
+The [bundled front-end libraries](OPA_Pay/wwwroot/lib) retain their original license files. NuGet packages are subject to their respective licenses.
