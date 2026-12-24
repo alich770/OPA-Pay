@@ -1,0 +1,47 @@
+@model IEnumerable<OPA_Pay.Models.Transfer>
+@{ ViewData["Title"] = "Cash Operations"; }
+
+<div class="page-header">
+    <h1>Cash Operations</h1>
+    <p>Process mobile transfer pickups (cash-out for recipients)</p>
+</div>
+
+<div class="opa-card">
+    <div class="table-responsive">
+        <table class="table table-opa mb-0">
+            <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Recipient</th>
+                    <th>Mobile</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model)
+                {
+                    <tr>
+                        <td><code class="small">@t.Reference</code></td>
+                        <td>@t.Beneficiary?.FullName</td>
+                        <td>@t.Beneficiary?.MobileNumber</td>
+                        <td class="fw-semibold">@t.Amount.ToString("N2")</td>
+                        <td>
+                            <form asp-action="CompletePickup" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="transferId" value="@t.Id" />
+                                <button class="btn btn-sm btn-success">
+                                    <i class="fa fa-check me-1"></i> Complete Pickup
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <p class="text-muted text-center p-4 mb-0">No pending pickups at this time.</p>
+        }
+    </div>
+</div>

@@ -1,0 +1,30 @@
+@model IEnumerable<OPA_Pay.Models.Receipt>
+@{ ViewData["Title"] = "Receipts"; }
+
+<div class="page-header">
+    <h1>Receipts</h1>
+    <p>Download and view your transfer receipts</p>
+</div>
+
+<div class="opa-card">
+    <div class="table-responsive">
+        <table class="table table-opa mb-0">
+            <thead>
+                <tr><th>Receipt #</th><th>Transfer Ref</th><th>Date</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td><code>@r.ReceiptNumber</code></td>
+                        <td><code class="small">@r.Transfer?.Reference</code></td>
+                        <td>@r.CreatedAt.ToString("dd MMM yyyy HH:mm")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-transferId="@r.TransferId" class="btn btn-sm btn-outline-primary">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

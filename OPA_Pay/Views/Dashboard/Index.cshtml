@@ -1,0 +1,118 @@
+﻿@model OPA_Pay.ViewModels.DashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
+
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Overview of your accounts and transfer activity</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Total Balance</div>
+                    <div class="stat-value text-primary">@Model.TotalBalance.ToString("N2")</div>
+                </div>
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                    <i class="fa fa-wallet"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Accounts</div>
+                    <div class="stat-value">@Model.AccountCount</div>
+                </div>
+                <div class="stat-icon bg-success bg-opacity-10 text-success">
+                    <i class="fa fa-building-columns"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Transfers</div>
+                    <div class="stat-value">@Model.TransferCount</div>
+                </div>
+                <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                    <i class="fa fa-money-bill-transfer"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Unread Alerts</div>
+                    <div class="stat-value">@Model.UnreadNotifications</div>
+                </div>
+                <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+                    <i class="fa fa-bell"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="opa-card">
+            <div class="opa-card-header">Transfer Volume by Month</div>
+            <div class="opa-card-body">
+                <canvas id="transferChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="opa-card">
+            <div class="opa-card-header">Quick Actions</div>
+            <div class="opa-card-body d-grid gap-2">
+                <a asp-controller="Transfer" asp-action="Create" class="btn btn-opa">
+                    <i class="fa fa-paper-plane me-2"></i> Send Money
+                </a>
+                <a asp-controller="Transfer" asp-action="Mobile" class="btn btn-opa-outline">
+                    <i class="fa fa-mobile me-2"></i> Mobile Transfer
+                </a>
+                <a asp-controller="Stripe" asp-action="Deposit" class="btn btn-opa-outline">
+                    <i class="fa fa-credit-card me-2"></i> Add Funds
+                </a>
+                <a asp-controller="Map" asp-action="Index" class="btn btn-opa-outline">
+                    <i class="fa fa-map me-2"></i> Find Agents
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.umd.min.js"></script>
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyTransfers.Select(m => m.Month)));
+        const data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MonthlyTransfers.Select(m => m.Amount)));
+
+        new Chart(document.getElementById('transferChart'), {
+            type: 'bar',
+            data: {
+                labels: labels.length ? labels : ['No data yet'],
+                datasets: [{
+                    label: 'Transfer Amount',
+                    data: data.length ? data : [0],
+                    backgroundColor: 'rgba(37, 99, 235, 0.7)',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+}

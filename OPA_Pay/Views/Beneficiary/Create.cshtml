@@ -1,0 +1,42 @@
+@model OPA_Pay.ViewModels.BeneficiaryForm
+@{ ViewData["Title"] = "Add Beneficiary"; }
+
+<div class="page-header">
+    <h1>Add Beneficiary</h1>
+    <p>Save a recipient for future transfers</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="opa-card">
+            <div class="opa-card-body">
+                <form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Full Name</label>
+                        <input asp-for="FullName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Account Number</label>
+                        <input asp-for="AccountNumber" class="form-control" placeholder="OPA account or bank account" />
+                        <div class="form-text">Use another OPA account number for instant internal transfers.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Mobile Number (optional)</label>
+                        <input asp-for="MobileNumber" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Bank Name</label>
+                        <input asp-for="BankName" class="form-control" />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Country</label>
+                        <input asp-for="Country" class="form-control" />
+                    </div>
+                    <button class="btn btn-opa w-100">Save Beneficiary</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

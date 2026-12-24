@@ -1,0 +1,38 @@
+﻿@model IEnumerable<OPA_Pay.Models.Account>
+@{ ViewData["Title"] = "Accounts"; }
+
+<div class="page-header d-flex justify-content-between">
+    <div>
+        <h1>My Accounts</h1>
+        <p>Manage your multi-currency wallets</p>
+    </div>
+    <a asp-action="Create" class="btn btn-opa"><i class="fa fa-plus me-1"></i> New Account</a>
+</div>
+
+<div class="row g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="badge bg-primary">@item.Currency?.Code</span>
+                    <code class="small text-muted">@item.AccountNumber</code>
+                </div>
+                <div class="stat-value text-primary mb-1">@item.Balance.ToString("N2")</div>
+                <div class="stat-label mb-3">@item.Currency?.Name</div>
+                <div class="d-flex gap-2">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary flex-grow-1">Details</a>
+                    <a asp-controller="Stripe" asp-action="Deposit" class="btn btn-sm btn-opa flex-grow-1">Add Funds</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5">
+        <p class="text-muted">No accounts yet. Create one to get started.</p>
+        <a asp-action="Create" class="btn btn-opa">Create Account</a>
+    </div>
+}

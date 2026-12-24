@@ -1,0 +1,80 @@
+@model IEnumerable<OPA_Pay.Models.Agent>
+@{ ViewData["Title"] = "Agent Map"; }
+
+<div class="page-header">
+    <h1>Agent Locations</h1>
+    <p>Find approved OPA Pay agents near you</p>
+</div>
+
+<div class="opa-card mb-4">
+    <div class="opa-card-body p-0">
+        <div id="map"></div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info alert-opa">No approved agents with map coordinates yet.</div>
+}
+
+<div class="row g-3">
+    @foreach (var agent in Model)
+    {
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h6 class="fw-bold mb-1">@agent.OfficeName</h6>
+                <p class="text-muted small mb-2"><i class="fa fa-location-dot me-1"></i>@agent.City</p>
+                <p class="small mb-2 text-muted">
+                    @agent.OpeningTime.ToString(@"hh\:mm") — @agent.ClosingTime.ToString(@"hh\:mm")
+                </p>
+                <span class="badge-status @(agent.IsOpen ? "badge-completed" : "badge-pending")">
+                    @(agent.IsOpen ? "Open" : "Closed")
+                </span>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        const agents = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(a => new {
+            officeName = a.OfficeName,
+            city = a.City,
+            lat = a.Latitude,
+            lng = a.Longitude,
+            isOpen = a.IsOpen,
+            hours = a.OpeningTime.ToString(@"hh\:mm") + " - " + a.ClosingTime.ToString(@"hh\:mm")
+        })));
+
+        function initMap() {
+            const map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 11,
+                center: agents.length ? { lat: agents[0].lat, lng: agents[0].lng } : { lat: 33.8938, lng: 35.5018 }
+            });
+
+            agents.forEach(a => {
+                const marker = new google.maps.Marker({
+                    position: { lat: a.lat, lng: a.lng },
+                    map,
+                    title: a.officeName
+                });
+                const info = new google.maps.InfoWindow({
+                    content: `<strong>${a.officeName}</strong><br>${a.city}<br>${a.hours}<br>${a.isOpen ? 'Open' : 'Closed'}`
+                });
+                marker.addListener('click', () => info.open(map, marker));
+            });
+        }
+    </script>
+    @if (!string.IsNullOrEmpty(ViewBag.GoogleMapsApiKey as string) && ViewBag.GoogleMapsApiKey != "YOUR_GOOGLE_MAPS_API_KEY")
+    {
+        <script src="https://maps.googleapis.com/maps/api/js?key=@ViewBag.GoogleMapsApiKey&callback=initMap" async defer></script>
+    }
+    else
+    {
+        <script>
+            document.getElementById('map').innerHTML =
+                '<div class="d-flex align-items-center justify-content-center h-100 text-muted p-4">' +
+                '<div class="text-center"><i class="fa fa-map fa-3x mb-3"></i><p>Interactive map is off. Approved agents are listed below.</p></div></div>';
+        </script>
+    }
+}

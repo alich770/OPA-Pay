@@ -1,0 +1,81 @@
+@model OPA_Pay.Models.Account
+
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-dark text-white text-center rounded-top-4">
+                    <h2 class="mt-2">🏦 Create New Account</h2>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="post" asp-action="Create">
+
+                        <p>Additional wallets start with a zero balance.</p>
+
+                        <!-- CURRENCY -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+                                Currency
+                            </label>
+
+                            <select asp-for="CurrencyId"
+                                    class="form-select form-select-lg">
+
+                                <option value="1">USD 🇺🇸</option>
+                                <option value="2">EUR 🇪🇺</option>
+                                <option value="3">LBP 🇱🇧</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="d-grid gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-lg rounded-3">
+
+                                ✅ Create Account
+
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-dark btn-lg rounded-3">
+
+                                ← Back To Accounts
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

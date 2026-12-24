@@ -1,0 +1,44 @@
+@{ ViewData["Title"] = "Add Funds"; }
+
+<div class="page-header">
+    <h1>Add Funds</h1>
+    <p>Top up your account balance via Stripe</p>
+</div>
+
+@if (ViewBag.CheckoutEnabled != true)
+{
+    <div class="alert alert-info">Stripe checkout is off. To test payments, use the SQL Server profile and configure a Stripe sandbox key.</div>
+    <a class="btn btn-opa" asp-controller="Account" asp-action="Index">Back to accounts</a>
+    return;
+}
+<div class="alert alert-info">Stripe sandbox only. Use a Stripe test card.</div>
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="opa-card">
+            <div class="opa-card-header">
+                <i class="fa fa-credit-card me-2"></i> Stripe Payment
+            </div>
+            <div class="opa-card-body">
+                <form method="post" asp-action="CreateCheckout">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Select Account</label>
+                        <select name="accountId" class="form-select" asp-items="ViewBag.Accounts" required>
+                            <option value="">-- Select Account --</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Amount</label>
+                        <input type="number" name="amount" class="form-control" step="0.01" min="1" placeholder="100.00" required />
+                    </div>
+                    <button type="submit" class="btn btn-opa w-100 py-2">
+                        <i class="fa fa-lock me-2"></i> Pay Securely with Stripe
+                    </button>
+                </form>
+                <p class="text-muted small text-center mt-3 mb-0">
+                    <i class="fa fa-shield-halved me-1"></i> Secured by Stripe payment gateway
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

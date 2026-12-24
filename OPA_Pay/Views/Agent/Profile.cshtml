@@ -1,0 +1,47 @@
+@model OPA_Pay.Models.Agent
+@{ ViewData["Title"] = "Agent Profile"; }
+
+<div class="page-header">
+    <h1>Agent Profile</h1>
+    <p>Manage your office location and working hours</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="opa-card">
+            <div class="opa-card-body">
+                <form method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Office Name</label>
+                            <input asp-for="OfficeName" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">City</label>
+                            <input asp-for="City" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Latitude</label>
+                            <input asp-for="Latitude" class="form-control" type="number" step="any" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Longitude</label>
+                            <input asp-for="Longitude" class="form-control" type="number" step="any" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Opening Time</label>
+                            <input asp-for="OpeningTime" class="form-control" type="time" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Closing Time</label>
+                            <input asp-for="ClosingTime" class="form-control" type="time" />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-opa mt-4">Save Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

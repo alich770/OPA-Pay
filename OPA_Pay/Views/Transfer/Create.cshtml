@@ -1,0 +1,52 @@
+﻿@model OPA_Pay.ViewModels.TransferCreateViewModel
+@{ ViewData["Title"] = "Send Money"; }
+
+<div class="page-header">
+    <h1>Send Money</h1>
+    <p>Transfer to a saved beneficiary (account-to-account)</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="opa-card">
+            <div class="opa-card-header">
+                <i class="fa fa-paper-plane me-2"></i> New Transfer
+            </div>
+            <div class="opa-card-body">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">From Account</label>
+                        <select asp-for="AccountId" class="form-select" asp-items="ViewBag.Accounts">
+                            <option value="">-- Select Account --</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Beneficiary</label>
+                        <select asp-for="BeneficiaryId" class="form-select" asp-items="ViewBag.Beneficiaries">
+                            <option value="">-- Select Beneficiary --</option>
+                        </select>
+                        <div class="form-text">
+                            <a asp-controller="Beneficiary" asp-action="Create">Add a new beneficiary</a>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Amount</label>
+                        <input asp-for="Amount" class="form-control" type="number" step="0.01" min="0.01" placeholder="0.00" />
+                        <span asp-validation-for="Amount" class="text-danger"></span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-opa py-2">
+                            <i class="fa fa-paper-plane me-2"></i> Send Transfer
+                        </button>
+                        <a asp-action="Mobile" class="btn btn-opa-outline">Use Mobile Transfer Instead</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

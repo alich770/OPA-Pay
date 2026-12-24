@@ -1,0 +1,59 @@
+@model OPA_Pay.ViewModels.BeneficiaryForm
+
+<h2 class="mb-4 text-warning">
+    Edit Beneficiary
+</h2>
+
+<form method="post"
+      class="shadow p-4 rounded bg-light">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden"
+           asp-for="Id" />
+
+    <div class="mb-3">
+
+        <label>Full Name</label>
+
+        <input asp-for="FullName"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Bank Name</label>
+
+        <input asp-for="BankName"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Account Number</label>
+
+        <input asp-for="AccountNumber"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Country</label>
+
+        <input asp-for="Country"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+        <label>Mobile Number (optional)</label>
+        <input asp-for="MobileNumber" class="form-control" />
+    </div>
+
+    <button class="btn btn-warning w-100">
+        Save Changes
+    </button>
+
+</form>

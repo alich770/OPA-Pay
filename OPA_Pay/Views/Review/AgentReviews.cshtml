@@ -1,0 +1,27 @@
+@model IEnumerable<OPA_Pay.Models.Review>
+@{ ViewData["Title"] = "Agent Reviews"; var agent = ViewBag.Agent as OPA_Pay.Models.Agent; }
+
+<div class="page-header">
+    <h1>Reviews for @agent?.OfficeName</h1>
+    <p>@agent?.City</p>
+</div>
+
+@foreach (var r in Model)
+{
+    <div class="opa-card mb-2">
+        <div class="opa-card-body py-3">
+            <div class="d-flex justify-content-between">
+                <span class="text-warning">@string.Concat(Enumerable.Repeat("⭐", r.Rating))</span>
+                <small class="text-muted">@r.User?.FullName</small>
+            </div>
+            <p class="mb-0 mt-2">@r.Comment</p>
+        </div>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No reviews yet.</p>
+}
+
+<a asp-action="Index" class="btn btn-opa-outline mt-3">Back to Agents</a>
